@@ -61,3 +61,5 @@ GraphicsSettings:
   m_LogWhenShaderIsCompiled: 0
   m_AllowEnlightenSupportForUpgradedProject: 0
   m_VideoShadersIncludeMode: 2
+  m_RenderingLayerNames:
+  - Default
