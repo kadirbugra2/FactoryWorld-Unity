@@ -192,3 +192,4 @@ public class GameManager : MonoBehaviour
         Debug.Log("[GameManager] Oyun kaydı yüklendi.");
     }
 }
+// Test yorumu Thu Dec  3 14:28:36 UTC 2026

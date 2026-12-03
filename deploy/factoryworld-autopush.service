@@ -1,0 +1,16 @@
+[Unit]
+Description=FactoryWorld - Otomatik GitHub Push Servisi
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/home/ubuntu
+
+[Service]
+User=ubuntu
+ExecStart=/bin/bash /home/ubuntu/FactoryWorld_Unity/deploy/autopush_watcher.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
