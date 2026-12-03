@@ -9,6 +9,9 @@ public abstract class MachineBase : MonoBehaviour
     public bool isOperational = true;
     public float powerConsumption = 1f;
 
+    // Enerji durumu — EnergyConsumerComponent tarafından ayarlanır
+    [HideInInspector] public bool hasPower = true;
+
     protected Dictionary<string, ItemStack> inventory = new Dictionary<string, ItemStack>();
 
     protected virtual void Start()

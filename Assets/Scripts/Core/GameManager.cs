@@ -85,24 +85,6 @@ public class GameManager : MonoBehaviour
         machines.Remove(machine);
     }
 
-    private void TickAllMachines()
-    {
-        for (int i = 0; i < machines.Count; i++)
-        {
-            MachineBase machine = machines[i];
-            if (machine == null) continue;
-
-            try
-            {
-                machine.Tick();
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[GameManager] Makine Tick hatası ({machine.name}): {ex.Message}");
-            }
-        }
-    }
-
     public void AddToGlobalInventory(string itemId, int amount)
     {
         if (string.IsNullOrWhiteSpace(itemId) || amount == 0) return;
