@@ -43,6 +43,24 @@ public class GameManager : MonoBehaviour
         Debug.Log("[GameManager] Tick döngüsü başlatıldı.");
     }
 
+    private void TickAllMachines()
+    {
+        // Önce enerji dengesi hesapla, sonra makineleri çalıştır
+        if (EnergyManager.Instance != null)
+            EnergyManager.Instance.EnergyTick();
+
+        for (int i = 0; i < machines.Count; i++)
+        {
+            MachineBase machine = machines[i];
+            if (machine == null) continue;
+            try { machine.Tick(); }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[GameManager] Makine Tick hatası ({machine.name}): {ex.Message}");
+            }
+        }
+    }
+
     private void Update()
     {
         playtime += Time.deltaTime;
